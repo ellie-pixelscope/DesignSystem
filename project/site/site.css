@@ -1,0 +1,170 @@
+/* Shared site chrome for the Pixelscope Design System docs */
+@import url('../colors_and_type.css');
+
+:root {
+  --site-nav-w: 260px;
+  --site-max: 1120px;
+}
+
+body {
+  display: grid;
+  grid-template-columns: var(--site-nav-w) 1fr;
+  min-height: 100vh;
+}
+
+/* Sidebar */
+.site-nav {
+  position: sticky; top: 0; height: 100vh;
+  background: var(--surface-1);
+  border-right: 1px solid var(--border-subtle);
+  padding: 22px 18px;
+  overflow-y: auto;
+  z-index: var(--z-sticky);
+}
+.site-nav__brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 6px 8px 22px; text-decoration: none; color: var(--fg-1);
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: 18px;
+}
+.site-nav__brand img { height: 24px; }
+.site-nav__brand-text { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; }
+.site-nav__brand-sub { font-size: 11px; color: var(--fg-3); letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; }
+
+.site-nav__group { margin-top: 18px; }
+.site-nav__label {
+  font-size: 10px; font-weight: 700; color: var(--fg-3);
+  letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 0 8px 8px;
+}
+.site-nav__link {
+  display: flex; align-items: center; gap: 10px;
+  padding: 7px 10px; margin: 1px 0;
+  border-radius: 6px;
+  font-size: 13px; font-weight: 500;
+  color: var(--fg-2);
+  text-decoration: none;
+  transition: background var(--dur-fast) var(--ease-standard), color var(--dur-fast) var(--ease-standard);
+}
+.site-nav__link:hover { color: var(--fg-1); background: var(--surface-2); }
+.site-nav__link--active {
+  background: var(--bg-accent-soft);
+  color: var(--fg-accent);
+  font-weight: 600;
+}
+.site-nav__num {
+  font-family: var(--font-data); font-size: 11px;
+  color: var(--fg-4); min-width: 18px;
+}
+.site-nav__link--active .site-nav__num { color: var(--fg-accent); }
+
+.site-nav__theme {
+  position: sticky; bottom: 0;
+  margin-top: 24px; padding-top: 16px;
+  border-top: 1px solid var(--border-subtle);
+  background: var(--surface-1);
+}
+.theme-toggle {
+  display: flex; gap: 4px;
+  background: var(--surface-2); padding: 3px;
+  border-radius: 8px;
+}
+.theme-toggle button {
+  flex: 1; border: none; background: transparent; cursor: pointer;
+  font-family: var(--font-ui); font-size: 12px; font-weight: 500;
+  color: var(--fg-2);
+  padding: 6px 8px; border-radius: 6px;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+.theme-toggle button.active {
+  background: var(--surface-4); color: var(--fg-1);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Main */
+.site-main { min-width: 0; padding: 56px 72px 120px; }
+.site-main__inner { max-width: var(--site-max); }
+
+.site-crumb {
+  font-size: 11px; color: var(--fg-3);
+  letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700;
+  margin-bottom: 14px;
+}
+.site-crumb span { color: var(--fg-accent); }
+
+.site-title { font-size: 56px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.02; margin: 0; }
+.site-lede { font-size: 19px; line-height: 1.55; color: var(--fg-2); margin: 20px 0 0; max-width: 720px; }
+
+/* Section typography */
+.sec { margin-top: 88px; }
+.sec__eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-accent); margin-bottom: 10px; }
+.sec__title { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 8px; }
+.sec__lede { font-size: 16px; color: var(--fg-2); line-height: 1.6; max-width: 680px; margin: 0 0 28px; }
+
+/* Generic building blocks */
+.panel {
+  background: var(--surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--r-lg);
+  padding: 24px;
+}
+.panel--flush { padding: 0; overflow: hidden; }
+.panel--raised { background: var(--surface-3); }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+.kbd { font-family: var(--font-data); font-size: 11px; color: var(--fg-3); }
+.code {
+  font-family: var(--font-data); font-size: 12px;
+  background: var(--surface-1); color: var(--fg-2);
+  padding: 2px 6px; border-radius: 4px;
+  border: 1px solid var(--border-subtle);
+}
+.pre {
+  font-family: var(--font-data); font-size: 12.5px; line-height: 1.6;
+  background: var(--surface-1); border: 1px solid var(--border-subtle);
+  border-radius: var(--r-md); padding: 16px 18px;
+  color: var(--fg-2); overflow-x: auto;
+  white-space: pre; tab-size: 2;
+}
+.pre .k { color: var(--blue-400); }
+.pre .s { color: var(--viz-3); }
+.pre .c { color: var(--fg-3); font-style: italic; }
+
+/* Do / Don't */
+.rule { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 18px; }
+.rule__card {
+  padding: 16px 18px; border-radius: var(--r-md);
+  border: 1px solid var(--border-subtle);
+  background: var(--surface-2);
+}
+.rule__tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 3px 8px; border-radius: var(--r-pill);
+  margin-bottom: 10px;
+}
+.rule__tag--do   { background: var(--success-soft); color: var(--success); }
+.rule__tag--dont { background: var(--danger-soft);  color: var(--danger); }
+.rule__text { font-size: 13.5px; line-height: 1.55; color: var(--fg-2); }
+
+/* Page nav (next/prev) */
+.pagenav {
+  margin-top: 96px; padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex; justify-content: space-between; gap: 12px;
+}
+.pagenav a {
+  text-decoration: none; color: var(--fg-1);
+  padding: 14px 18px; border-radius: var(--r-md);
+  background: var(--surface-2); border: 1px solid var(--border-subtle);
+  flex: 1;
+  transition: all var(--dur-fast) var(--ease-standard);
+}
+.pagenav a:hover { border-color: var(--border-strong); background: var(--surface-3); }
+.pagenav__dir { font-size: 10px; color: var(--fg-3); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-bottom: 4px; }
+.pagenav__title { font-weight: 600; font-size: 14px; }
+.pagenav a.prev { text-align: left; }
+.pagenav a.next { text-align: right; }

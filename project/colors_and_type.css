@@ -1,0 +1,374 @@
+/* ================================================================
+   PIXELSCOPE DESIGN SYSTEM v2 — Tokens
+   Sports Broadcast + Data Platform · Dark-first · Real-time
+   ================================================================ */
+
+/* ---------- Pretendard ---------- */
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-Thin.otf') format('opentype');        font-weight:100; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-ExtraLight.otf') format('opentype');  font-weight:200; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-Light.otf') format('opentype');       font-weight:300; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-Regular.otf') format('opentype');     font-weight:400; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-Medium.otf') format('opentype');      font-weight:500; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-SemiBold.otf') format('opentype');    font-weight:600; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-Bold.otf') format('opentype');        font-weight:700; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-ExtraBold.otf') format('opentype');   font-weight:800; font-display:swap;}
+@font-face { font-family:'Pretendard'; src:url('fonts/Pretendard-Black.otf') format('opentype');       font-weight:900; font-display:swap;}
+
+/* ================================================================
+   ROOT — brand constants, shared across themes
+   ================================================================ */
+:root {
+  /* ----- BRAND ----- */
+  --px-blue:        #0062FF;  /* sampled from logo mark */
+  --px-blue-hover:  #2A7CFF;
+  --px-blue-press:  #004CCC;
+  --px-ink:         #0A0D14;  /* deeper than v1 for broadcast contrast */
+
+  /* ----- BLUE SCALE ----- */
+  --blue-50:  #EAF2FF;
+  --blue-100: #CCDDFF;
+  --blue-200: #99BCFF;
+  --blue-300: #669AFF;
+  --blue-400: #3379FF;
+  --blue-500: #0062FF;
+  --blue-600: #0052D6;
+  --blue-700: #0044B0;
+  --blue-800: #003488;
+  --blue-900: #001F5C;
+
+  /* ----- CATEGORICAL DATA PALETTE (8 hues, dark-mode tuned) -----
+     Qualitative palette for teams, players, categories. Colorblind-safe
+     sequence: first 6 pass deuteranopia; 7/8 are supplementary. */
+  --viz-1: #4DA3FF;  /* azure       — default series-1 */
+  --viz-2: #FF6B3D;  /* vermilion   — home accent or series-2 */
+  --viz-3: #FFCE4A;  /* amber       — highlights / MVP */
+  --viz-4: #20D5A1;  /* mint        — positive deltas */
+  --viz-5: #C47BFF;  /* violet      — neutral category */
+  --viz-6: #FF4D87;  /* magenta     — danger/heat extreme */
+  --viz-7: #66E6D1;  /* teal        — supplementary */
+  --viz-8: #B7C5D3;  /* slate       — benchmark / league avg */
+
+  --viz-home: #0062FF;
+  --viz-away: #FF6B3D;
+  --viz-neutral: #8A95A4;
+
+  /* heatmap — sequential, blue */
+  --heat-0: #0A1833;
+  --heat-1: #0D2A66;
+  --heat-2: #0B3FA8;
+  --heat-3: #0062FF;
+  --heat-4: #4DA3FF;
+  --heat-5: #BFDBFF;
+
+  /* diverging (cold ← 0 → hot) */
+  --div-cold: #4DA3FF;
+  --div-mid:  #8A95A4;
+  --div-hot:  #FF4D87;
+
+  /* ----- SEMANTIC STATES (dark-tuned) ----- */
+  --success:       #20D5A1;
+  --success-soft:  rgba(32,213,161,0.14);
+  --warning:       #FFB020;
+  --warning-soft:  rgba(255,176,32,0.14);
+  --danger:        #FF4D57;
+  --danger-soft:   rgba(255,77,87,0.14);
+  --live:          #FF1744;
+  --live-soft:     rgba(255,23,68,0.16);
+  --info:          var(--blue-400);
+  --info-soft:     rgba(51,121,255,0.14);
+
+  /* ----- TYPOGRAPHY ----- */
+  --font-ui:        'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Segoe UI', Roboto, sans-serif;
+  --font-broadcast: 'Pretendard', Impact, 'Arial Black', sans-serif; /* heavy, condensed-feel via 900 weight */
+  --font-data:      'JetBrains Mono', 'SF Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-tabular:   'Pretendard', sans-serif; /* used with font-variant-numeric: tabular-nums */
+
+  /* ----- TYPE SCALE ----- */
+  /* Broadcast (on-air, 1920px+) */
+  --text-broadcast-xl: 120px;
+  --text-broadcast-lg: 88px;
+  --text-broadcast-md: 64px;
+  --text-broadcast-sm: 48px;
+
+  /* Display (marketing/hero) */
+  --text-display-xl: 72px;
+  --text-display-lg: 56px;
+  --text-display-md: 44px;
+
+  /* Heading */
+  --text-h1: 32px;
+  --text-h2: 26px;
+  --text-h3: 22px;
+  --text-h4: 18px;
+  --text-h5: 15px;
+
+  /* Body */
+  --text-body-lg: 16px;
+  --text-body-md: 14px;
+  --text-body-sm: 13px;
+  --text-caption: 12px;
+  --text-overline: 11px;
+
+  /* Data — tabular, emphatic */
+  --text-data-xl: 48px;
+  --text-data-lg: 32px;
+  --text-data-md: 20px;
+  --text-data-sm: 14px;
+
+  /* Line heights */
+  --lh-broadcast: 0.95;
+  --lh-tight:   1.05;
+  --lh-snug:    1.2;
+  --lh-normal:  1.45;
+  --lh-relaxed: 1.6;
+
+  /* Letter spacing */
+  --ls-broadcast: -0.04em;
+  --ls-display:   -0.03em;
+  --ls-heading:   -0.015em;
+  --ls-body:       0;
+  --ls-overline:   0.14em;
+  --ls-number:    -0.01em;
+
+  /* Weights */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --fw-extrabold: 800;
+  --fw-black: 900;
+
+  /* ----- SPACING · 8pt grid (with 4pt half-step) ----- */
+  --sp-0:  0;
+  --sp-05: 2px;
+  --sp-1:  4px;
+  --sp-2:  8px;
+  --sp-3:  12px;
+  --sp-4:  16px;
+  --sp-5:  20px;
+  --sp-6:  24px;
+  --sp-8:  32px;
+  --sp-10: 40px;
+  --sp-12: 48px;
+  --sp-16: 64px;
+  --sp-20: 80px;
+  --sp-24: 96px;
+  --sp-32: 128px;
+
+  /* ----- RADII ----- */
+  --r-xs:   4px;
+  --r-sm:   6px;
+  --r-md:   8px;   /* default for data UIs */
+  --r-lg:   12px;
+  --r-xl:   16px;
+  --r-2xl:  24px;
+  --r-pill: 999px;
+
+  /* ----- MOTION ----- */
+  /* Easings — Fluent-inspired */
+  --ease-standard:   cubic-bezier(0.4, 0.0, 0.2, 1);      /* default UI */
+  --ease-decel:      cubic-bezier(0.1, 0.9, 0.2, 1);      /* enter */
+  --ease-accel:      cubic-bezier(0.7, 0.0, 1.0, 0.5);    /* exit */
+  --ease-sharp:      cubic-bezier(0.4, 0.0, 0.6, 1);      /* state */
+  --ease-broadcast:  cubic-bezier(0.2, 0.8, 0.2, 1.0);    /* sports entrances */
+  --ease-spring:     cubic-bezier(0.34, 1.56, 0.64, 1);   /* score celebrations */
+
+  /* Durations */
+  --dur-instant:  80ms;   /* micro — toggle state */
+  --dur-fast:    120ms;   /* hover, focus */
+  --dur-base:    200ms;   /* default transitions */
+  --dur-mid:     320ms;   /* enter/exit panels */
+  --dur-slow:    480ms;   /* hero entrances */
+  --dur-broadcast: 640ms; /* scorebug, lower third entry */
+
+  /* Stagger */
+  --stagger-1: 40ms;
+  --stagger-2: 60ms;
+  --stagger-3: 90ms;
+
+  /* ----- LAYOUT ----- */
+  --nav-w: 232px;       /* docs sidebar */
+  --topbar-h: 56px;
+  --content-max: 1120px;
+
+  /* ----- Z INDEX ----- */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-sticky: 100;
+  --z-overlay: 500;
+  --z-modal: 1000;
+  --z-toast: 2000;
+  --z-tooltip: 3000;
+
+  /* ----- BROADCAST SAFE AREAS (16:9, 1920x1080) ----- */
+  --safe-action: 5%;  /* 96px on 1920 — action safe */
+  --safe-title:  10%; /* 192px — title safe */
+}
+
+/* ================================================================
+   THEME · DARK (default — broadcast + ops)
+   ================================================================ */
+:root,
+[data-theme="dark"] {
+  /* Surfaces — neutral cool ink scale, layered elevation */
+  --surface-0: #0A0D14;   /* canvas (deepest) */
+  --surface-1: #101520;   /* page */
+  --surface-2: #161C29;   /* card */
+  --surface-3: #1D2433;   /* elevated card */
+  --surface-4: #242B3D;   /* popover / modal */
+  --surface-5: #2E3648;   /* tooltip */
+  --surface-inverse: #FFFFFF;
+
+  /* Borders — subtle, cool */
+  --border-subtle:  rgba(255,255,255,0.06);
+  --border-default: rgba(255,255,255,0.10);
+  --border-strong:  rgba(255,255,255,0.18);
+  --border-focus:   var(--blue-400);
+
+  /* Foreground */
+  --fg-1: #F5F7FB;       /* primary text */
+  --fg-2: #B7C0D0;       /* secondary */
+  --fg-3: #7A8599;       /* tertiary / captions */
+  --fg-4: #4C5568;       /* disabled / placeholder */
+  --fg-accent: var(--blue-400);
+  --fg-on-accent: #FFFFFF;
+  --fg-inverse: #0A0D14;
+
+  /* Backgrounds semantic */
+  --bg-canvas: var(--surface-0);
+  --bg-subtle: var(--surface-1);
+  --bg-muted:  var(--surface-2);
+  --bg-raised: var(--surface-3);
+  --bg-accent: var(--blue-500);
+  --bg-accent-soft: rgba(0,98,255,0.16);
+
+  /* Shadows — dark-mode = light-emitting glow + crisp elevation */
+  --shadow-xs: 0 1px 2px rgba(0,0,0,0.35);
+  --shadow-sm: 0 2px 6px rgba(0,0,0,0.45);
+  --shadow-md: 0 8px 20px rgba(0,0,0,0.55), 0 2px 6px rgba(0,0,0,0.35);
+  --shadow-lg: 0 16px 40px rgba(0,0,0,0.60), 0 6px 12px rgba(0,0,0,0.40);
+  --shadow-xl: 0 32px 80px rgba(0,0,0,0.70), 0 12px 24px rgba(0,0,0,0.45);
+  --shadow-focus: 0 0 0 3px rgba(51,121,255,0.35);
+  --shadow-brand-glow: 0 0 40px rgba(0,98,255,0.35);
+  --shadow-live-glow:  0 0 24px rgba(255,23,68,0.55);
+
+  /* Grid lines for charts */
+  --grid-line: rgba(255,255,255,0.06);
+  --grid-axis: rgba(255,255,255,0.20);
+  --grid-zero: rgba(255,255,255,0.35);
+  --grid-label: #7A8599;
+}
+
+/* ================================================================
+   THEME · LIGHT
+   ================================================================ */
+[data-theme="light"] {
+  --surface-0: #FFFFFF;
+  --surface-1: #F7F8FB;
+  --surface-2: #F1F3F7;
+  --surface-3: #E9ECF2;
+  --surface-4: #FFFFFF;
+  --surface-5: #1D2433;
+  --surface-inverse: #0A0D14;
+
+  --border-subtle:  rgba(10,13,20,0.06);
+  --border-default: rgba(10,13,20,0.10);
+  --border-strong:  rgba(10,13,20,0.20);
+  --border-focus:   var(--blue-500);
+
+  --fg-1: #0A0D14;
+  --fg-2: #4A5365;
+  --fg-3: #6E7990;
+  --fg-4: #A4ADBF;
+  --fg-accent: var(--blue-600);
+  --fg-on-accent: #FFFFFF;
+  --fg-inverse: #FFFFFF;
+
+  --bg-canvas: var(--surface-0);
+  --bg-subtle: var(--surface-1);
+  --bg-muted:  var(--surface-2);
+  --bg-raised: var(--surface-0);
+  --bg-accent: var(--blue-500);
+  --bg-accent-soft: rgba(0,98,255,0.08);
+
+  --shadow-xs: 0 1px 2px rgba(10,13,20,0.05);
+  --shadow-sm: 0 1px 3px rgba(10,13,20,0.08), 0 1px 2px rgba(10,13,20,0.04);
+  --shadow-md: 0 6px 16px rgba(10,13,20,0.08), 0 2px 4px rgba(10,13,20,0.04);
+  --shadow-lg: 0 16px 32px rgba(10,13,20,0.10), 0 4px 8px rgba(10,13,20,0.04);
+  --shadow-xl: 0 28px 56px rgba(10,13,20,0.14), 0 10px 20px rgba(10,13,20,0.06);
+  --shadow-focus: 0 0 0 3px rgba(0,98,255,0.28);
+  --shadow-brand-glow: 0 10px 30px rgba(0,98,255,0.25);
+  --shadow-live-glow:  0 0 20px rgba(255,23,68,0.35);
+
+  --grid-line: rgba(10,13,20,0.06);
+  --grid-axis: rgba(10,13,20,0.20);
+  --grid-zero: rgba(10,13,20,0.40);
+  --grid-label: #6E7990;
+}
+
+/* ================================================================
+   BASE
+   ================================================================ */
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body {
+  font-family: var(--font-ui);
+  color: var(--fg-1);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-feature-settings: "ss01", "ss02", "cv11";
+}
+img { max-width: 100%; display: block; }
+
+/* Tabular numbers — ALWAYS for scores, stats, timers, tables */
+.tabular, .data, th, td.num {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  letter-spacing: var(--ls-number);
+}
+
+/* ================================================================
+   SEMANTIC TYPE CLASSES
+   ================================================================ */
+.t-broadcast-xl { font-family: var(--font-broadcast); font-size: var(--text-broadcast-xl); font-weight: 900; line-height: var(--lh-broadcast); letter-spacing: var(--ls-broadcast); }
+.t-broadcast-lg { font-family: var(--font-broadcast); font-size: var(--text-broadcast-lg); font-weight: 900; line-height: var(--lh-broadcast); letter-spacing: var(--ls-broadcast); }
+.t-broadcast-md { font-family: var(--font-broadcast); font-size: var(--text-broadcast-md); font-weight: 900; line-height: var(--lh-broadcast); letter-spacing: var(--ls-broadcast); }
+.t-broadcast-sm { font-family: var(--font-broadcast); font-size: var(--text-broadcast-sm); font-weight: 800; line-height: var(--lh-tight);     letter-spacing: var(--ls-broadcast); }
+
+.t-display-xl { font-size: var(--text-display-xl); font-weight: 900; line-height: var(--lh-tight); letter-spacing: var(--ls-display); }
+.t-display-lg { font-size: var(--text-display-lg); font-weight: 800; line-height: var(--lh-tight); letter-spacing: var(--ls-display); }
+.t-display-md { font-size: var(--text-display-md); font-weight: 800; line-height: var(--lh-snug);  letter-spacing: var(--ls-display); }
+
+.t-h1 { font-size: var(--text-h1); font-weight: 700; line-height: var(--lh-snug); letter-spacing: var(--ls-heading); }
+.t-h2 { font-size: var(--text-h2); font-weight: 700; line-height: var(--lh-snug); letter-spacing: var(--ls-heading); }
+.t-h3 { font-size: var(--text-h3); font-weight: 600; line-height: var(--lh-snug); letter-spacing: var(--ls-heading); }
+.t-h4 { font-size: var(--text-h4); font-weight: 600; line-height: var(--lh-snug); }
+.t-h5 { font-size: var(--text-h5); font-weight: 600; line-height: var(--lh-snug); }
+
+.t-body-lg { font-size: var(--text-body-lg); line-height: var(--lh-relaxed); }
+.t-body-md { font-size: var(--text-body-md); line-height: var(--lh-normal); }
+.t-body-sm { font-size: var(--text-body-sm); line-height: var(--lh-normal); color: var(--fg-2); }
+.t-caption { font-size: var(--text-caption); line-height: var(--lh-normal); color: var(--fg-3); }
+.t-overline { font-size: var(--text-overline); font-weight: 700; letter-spacing: var(--ls-overline); text-transform: uppercase; color: var(--fg-2); }
+.t-mono { font-family: var(--font-data); font-size: var(--text-body-sm); }
+
+.t-data-xl { font-family: var(--font-tabular); font-size: var(--text-data-xl); font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: var(--ls-number); line-height: 1; }
+.t-data-lg { font-family: var(--font-tabular); font-size: var(--text-data-lg); font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: var(--ls-number); line-height: 1.05; }
+.t-data-md { font-family: var(--font-tabular); font-size: var(--text-data-md); font-weight: 600; font-variant-numeric: tabular-nums; }
+.t-data-sm { font-family: var(--font-tabular); font-size: var(--text-data-sm); font-weight: 500; font-variant-numeric: tabular-nums; color: var(--fg-2); }
+
+/* ================================================================
+   LIVE PULSE — used on LIVE dots, update bursts
+   ================================================================ */
+@keyframes px-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,23,68,0.7); }
+  50%      { box-shadow: 0 0 0 8px rgba(255,23,68,0); }
+}
+.px-pulse { animation: px-pulse 1.6s var(--ease-standard) infinite; }
+
+@keyframes px-flash {
+  0%   { background: var(--success-soft); }
+  100% { background: transparent; }
+}
+.px-flash { animation: px-flash 800ms var(--ease-standard); }
